@@ -4,6 +4,13 @@
 
 -ensure default install for visual studio (either program files, or program files (x86) is fine)
 
+-There is a possibility that powershellpython may at times depending on circumstances prefer, if not require (without further debugging) that FilePaths have NO spaces AND possibly no () or other special characters. 
+It seems to only trigger this under unusual circumstances, such as when early in testing powershellpython was forcing powershell to try and run a bat native, which had odd behavior as expected, but, the change in path requirements was strange still and unsolved as to why it behaved that way or if it would occur under any other circumstances.
+If you get errors like '"C:\Program" is not a valid command' or etc. you may have run into this odd issue. Only two ways to fix it, either symlink the spaces and specails out of your paths, or, hardcode into the script an exception to try the same path on except, but with escaped spaces and S.characters I.E.: "` "& "`("
+This must be done as an exception or conditional of some kind not a blanket as typically powershell reads just like cmd and other exe would, except in this niche scenario.
+
+-On that note, avoid running bats if at all possible, without precautions taken, as, the running into bats was never resolved, instead, that bat had a custom pre-routine setup (the vcvarsall env setup routine to be precise), though this is something easy to include in later versions, it just wasn't needed for the current testing scope nor had it come up in general python use either making it a rather niche feature addition so... post if this actually occurs and what package install as I can't think of any aside from vcvarsall. if you prefer codin it in yourself just add a check if popenargs/[0]/[2]/(depending on where you put the code) cotains/endswith .bat to skip/bypass powershell and/or include cmd /c without powershell changing it.
+
 -It may be worth restoring setuptools build.py, but doubtful in current versions of xformers or flash-attn, though other packages may be differ and future versions may as well.
 
 -if you get a "file name length" error. I say again, FILE NAME length error, you are probably using python cmake/ninja, use windows instead.
