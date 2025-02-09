@@ -1,4 +1,5 @@
-Troubleshooting:
+# Troubleshooting:
+
 -Uncomment the top and bottom prints in the script to get a ton more info on how things are being processed and can easily see if its powershellpython or something else at fault.
 
 -ensure default install for visual studio (either program files, or program files (x86) is fine)
